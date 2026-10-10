@@ -5,6 +5,9 @@ import { useNavigate } from "react-router-dom";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import { toast } from "react-toastify";
+import IconButton from "@mui/material/IconButton";
+import {HomeIcon} from "@mui/material/HomeIcon";
+import Typography from "@mui/material/Typography";
 
 function History() {
 
@@ -31,15 +34,25 @@ function History() {
 
     return (
         <div>History
-            {meetings.map(e => {
+
+            <IconButton onClick={()=> {
+                        routeTo("/home")
+                    }}>
+                        <HomeIcon/>
+                    </IconButton>
+
+            {meetings.map((e,i) => {
                 return (
-                    <Card>
+                    <>
+                    
+                    <Card key={i} variant="outlined">
                         <CardContent>
                             <p>Meeting Code : {e.meeting_code}</p>
                             <p>Date : {e.date}</p>
                             <p>Time : {e.time}</p>
                         </CardContent>
                     </Card>
+                    </>
                 );
             })}
         </div>
